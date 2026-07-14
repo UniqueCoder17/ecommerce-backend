@@ -37,4 +37,19 @@ const getUsers = asyncHandler(async (req, res) => {
   });
 });
 
-module.exports = { createUser, getUsers };
+const getUserProfile = asyncHandler(async (req, res) => {
+  const { email } = req.params;
+
+  const user = await User.findOne({ email });
+
+  if (!user) {
+    throw new ApiError(404, 'User not found');
+  }
+
+  res.status(200).json({
+    success: true,
+    data: user,
+  });
+});
+
+module.exports = { createUser, getUsers ,getUserProfile};

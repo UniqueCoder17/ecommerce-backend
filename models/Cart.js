@@ -8,7 +8,7 @@ const cartSchema = new mongoose.Schema(
       required: true,
     },
     productId: {
-      type: mongoose.Schema.Types.ObjectId,
+      type: Number,
       ref: 'Product',
       required: true,
     },

@@ -10,16 +10,12 @@ const addToCart = asyncHandler(async (req, res) => {
   const { userId, productId, quantity } = req.body;
 
   if (!userId || !productId) {
-    throw new ApiError(400, 'userId and productId are required');
+    throw new ApiError(400, "userId and productId are required");
   }
 
-  if (!mongoose.Types.ObjectId.isValid(userId) || !mongoose.Types.ObjectId.isValid(productId)) {
-    throw new ApiError(400, 'Invalid userId or productId');
-  }
-
-  const product = await Product.findById(productId);
-  if (!product) {
-    throw new ApiError(404, 'Product not found');
+  // Validate only userId
+  if (!mongoose.Types.ObjectId.isValid(userId)) {
+    throw new ApiError(400, "Invalid userId");
   }
 
   // If the item is already in the cart, increase quantity instead of duplicating
@@ -38,11 +34,10 @@ const addToCart = asyncHandler(async (req, res) => {
 
   res.status(201).json({
     success: true,
-    message: 'Product added to cart',
+    message: "Product added to cart",
     data: cartItem,
   });
 });
-
 // @desc    Get a user's cart
 // @route   GET /cart/:userId
 const getUserCart = asyncHandler(async (req, res) => {
